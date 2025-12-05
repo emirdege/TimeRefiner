@@ -1,0 +1,63 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Kullanici profili (tek kullanicili sistem)
+model Profile {
+  id        String   @id @default(cuid())
+  name      String?
+  language  String   @default("tr") // 'tr' | 'en'
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Kullanicinin kaydettigi aktiviteler
+model Activity {
+  id          String   @id @default(cuid())
+  description String   // Aktivite aciklamasi
+  duration    Int      // Sure dakika cinsinden
+  category    String   // ENTERTAINMENT | PRODUCTIVE | MANDATORY | WASTED | OTHER
+  date        DateTime // Aktivitenin tarihi
+  startTime   String?  // Baslangic saati (opsiyonel) "HH:mm"
+  endTime     String?  // Bitis saati (opsiyonel) "HH:mm"
+  aiSuggested Boolean  @default(false) // AI tarafindan mi onerildi
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Indeksler
+  @@index([date])
+  @@index([category])
+}
+
+// AI tarafindan uretilen icgoruler
+model AIInsight {
+  id          String   @id @default(cuid())
+  type        String   // recommendation | pattern | improvement
+  content     String   // Icgoru metni
+  category    String?  // Ilgili kategori (opsiyonel)
+  generatedAt DateTime @default(now())
+
+  @@index([generatedAt])
+}
+
+// AI tarafindan olusturulan ideal gunluk planlar
+model IdealSchedule {
+  id        String   @id @default(cuid())
+  schedule  String   // JSON string olarak saklanir
+  goals     String   // JSON string olarak saklanir
+  createdAt DateTime @default(now())
+}
+
+// Kategori bazli zaman butceleri
+model TimeBudget {
+  id          String @id @default(cuid())
+  category    String @unique // Kategori enum degeri
+  weeklyHours Int    // Haftalik limit saat cinsinden
+}
