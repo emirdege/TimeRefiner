@@ -24,7 +24,7 @@ export const MAX_DAILY_MINUTES = 1440 // 24 hours
 export const DEFAULT_DAILY_GOAL = 480 // 8 hours
 
 export const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions'
-export const DEFAULT_MODEL_ID = 'google/gemma-2-9b-it:free'
+export const DEFAULT_MODEL_ID = 'meta-llama/llama-3.2-3b-instruct:free'
 
 export const API_ROUTES = {
   profile: '/api/profile',

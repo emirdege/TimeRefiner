@@ -21,7 +21,8 @@ async function callOpenRouter(
   options?: { temperature?: number; maxTokens?: number }
 ): Promise<string> {
   const apiKey = process.env.OPENROUTER_API_KEY
-  const modelId = process.env.MODEL_ID || DEFAULT_MODEL_ID
+  // Force use new model - old gemma model is deprecated
+  const modelId = 'meta-llama/llama-3.2-3b-instruct:free'
 
   if (!apiKey || apiKey === 'your-api-key-here') {
     throw new Error('OPENROUTER_API_KEY is not configured')
